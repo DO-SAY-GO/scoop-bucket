@@ -1,0 +1,35 @@
+{
+    "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
+    "version": "6.5.1",
+    "description": "Pair browsing CLI for AI agents and humans over Chrome and Firefox (paid license: $79/yr Solo Dev, $499/yr Pro Runner)",
+    "homepage": "https://gripui.com/go/pkg-scoop-grip?to=pricing",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://gripui.com/terms"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/DO-SAY-GO/gripui/releases/download/v6.5.1/gripui-windows-x64.zip",
+            "hash": "922dddec399ae8279a66e429efe88a09e30a63d429b390ea703408c55a4d41be"
+        }
+    },
+    "bin": "gripui.exe",
+    "checkver": {
+        "github": "https://github.com/DO-SAY-GO/gripui"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/DO-SAY-GO/gripui/releases/download/v$version/gripui-windows-x64.zip"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS.txt"
+        }
+    },
+    "notes": [
+        "Requires Chrome or Firefox installed locally.",
+        "Browser actions require a paid Grip license ($79/yr Solo Dev, $499/yr Pro Runner): https://gripui.com/go/pkg-scoop-grip?to=pricing",
+        "License terms: https://gripui.com/terms"
+    ]
+}

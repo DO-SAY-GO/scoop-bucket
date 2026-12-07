@@ -1,0 +1,21 @@
+name: verify-scoop
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * 1'
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - name: Install gripui from this bucket
+        shell: pwsh
+        run: |
+          if (-not (Get-Command scoop -ErrorAction SilentlyContinue)) {
+            iex "& {$(irm get.scoop.sh)} -RunAsAdmin"
+          }
+          $env:PATH = "$env:USERPROFILE\scoop\shims;$env:PATH"
+          scoop bucket add dosaygo https://github.com/DO-SAY-GO/scoop-bucket
+          scoop install gripui
+          $v = (gripui --version | Out-String).Trim()
+          Write-Host "gripui --version => $v"
+          if ($v -ne 'gripui 6.5.1') { throw "unexpected version: $v" }

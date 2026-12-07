@@ -18,4 +18,5 @@ jobs:
           scoop install gripui
           $v = (gripui --version | Out-String).Trim()
           Write-Host "gripui --version => $v"
-          if ($v -ne 'gripui 6.5.1') { throw "unexpected version: $v" }
+          $want = (Get-Content "$env:USERPROFILE\scoop\buckets\dosaygo\bucket\gripui.json" -Raw | ConvertFrom-Json).version
+          if ($v -ne "gripui $want") { throw "unexpected version: $v (manifest $want)" }

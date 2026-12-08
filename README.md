@@ -11,3 +11,5 @@ gripui --version
 Requires Chrome or Firefox installed locally.
 
 Browser actions require a paid Grip license (Solo Dev is $79/yr, Pro Runner is $499/yr). See [Grip pricing](https://gripui.com/go/pkg-scoop-grip?to=pricing), [license terms](https://gripui.com/terms), and the [Grip repository](https://github.com/DO-SAY-GO/gripui) for details.
+
+Using Grip with an agent: [gripui MCP: a real browser for Claude Code and Codex](https://gripui.com/learn/mcp-real-browser), and [human handoff for agent login, 2FA, and CAPTCHA](https://gripui.com/handoff).
